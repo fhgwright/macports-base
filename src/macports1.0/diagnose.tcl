@@ -868,7 +868,9 @@ namespace eval diagnose {
             if {[llength $::macports::build_arch] == 1 && $::macports::build_arch ni $::macports::universal_archs} {
                 ui_warn "universal_archs ($::macports::universal_archs) should contain build_arch ($::macports::build_arch)"
             }
-            if {[llength $::macports::universal_archs] < 2 && $::macports::os_major ni [list 18 19]} {
+            if {[llength $::macports::universal_archs] < 2 && $::macports::os_major ni [list 18 19]
+                && !($::macports::os_arch eq "powerpc"
+                     && $::macports::os_major == 8)} {
                 ui_warn "universal_archs should contain at least 2 archs, but it is currently '$::macports::universal_archs'"
             }
             foreach arch $::macports::universal_archs {

@@ -1687,7 +1687,8 @@ match macports.conf.default."
         }
     } elseif {[llength $universal_archs] == 1} {
         # allow empty value to disable universal
-        if {$os_major < 18 || $os_major > 19} {
+        if {($os_major < 18 || $os_major > 19)
+             && !($os_arch eq "powerpc" && $os_major == 8)} {
             ui_warn "invalid universal_archs configured (should contain at least 2 archs)"
         }
     }
